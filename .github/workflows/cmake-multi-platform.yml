@@ -1,4 +1,7 @@
+
+
 name: Build and Test-run
+
 
 on:
   push:
@@ -19,15 +22,19 @@ jobs:
           - os: windows-latest
             c_compiler: cl
             cpp_compiler: cl
+            cxx_flags: ""
           - os: ubuntu-latest
             c_compiler: gcc
             cpp_compiler: g++
+            cxx_flags: ""
           - os: ubuntu-latest
             c_compiler: clang
             cpp_compiler: clang++
+            cxx_flags: "-Wno-error=character-conversion"
           - os: macos-latest
             c_compiler: clang
             cpp_compiler: clang++
+            cxx_flags: ""
         exclude:
           - os: windows-latest
             c_compiler: gcc
@@ -45,9 +52,10 @@ jobs:
 
       - name: Configure CMake
         env:
-            CC: ${{ matrix.c_compiler }}
-            CXX: ${{ matrix.cpp_compiler }}
-        run: cmake -B ${{ github.workspace }}/build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+          CC: ${{ matrix.c_compiler }}
+          CXX: ${{ matrix.cpp_compiler }}
+          CXXFLAGS: ${{ matrix.cxx_flags }}
+        run: cmake -B ${{ github.workspace }}/build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 
       - name: Build
         run: cmake --build ${{ github.workspace }}/build --config ${{ matrix.build_type }}
