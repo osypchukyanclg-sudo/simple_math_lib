@@ -77,3 +77,9 @@ TEST_F(MathLibTestFixture, GreatestCommonDivider)
 {
     EXPECT_EQ(MathLib::GCD(10, 6), 2);
 }
+
+TEST_F(MathLibTestFixture, FindThirdAngle)
+{
+    EXPECT_DOUBLE_EQ(MathLib::findThirdAngle(60.0, 60.0), 60.0);
+    EXPECT_DOUBLE_EQ(MathLib::findThirdAngle(90.0, 45.0), 45.0);
+}

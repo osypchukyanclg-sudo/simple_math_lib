@@ -6,7 +6,7 @@ namespace MathLib
 {
     bool isEqual(double a, double b, double tolerance)
     {
-        return abs(a - b) <= tolerance;
+        return std::fabs(a - b) <= tolerance;
     }
 
     bool isPrime(int n)
@@ -39,8 +39,13 @@ namespace MathLib
 
     int GCD(int a, int b)
     {
-		if (b == 0) return a;
-		return GCD(b, a % b);
-	}
+        if (b == 0) return a;
+        return GCD(b, a % b);
+    }
+
+    double findThirdAngle(double angleA, double angleB)
+    {
+        return 180.0 - (angleA + angleB);
+    }
 }
 
